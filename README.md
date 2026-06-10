@@ -32,8 +32,7 @@ Dependencies are managed with Bun. Key packages include:
 - Vite
 - TypeScript
 - Naive UI
-- Vue Router
-- Pinia (if used)
+- Pinia
 
 Run `bun install` inside the `frontend` directory to install all frontend dependencies.
 
