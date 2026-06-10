@@ -18,7 +18,7 @@ const themeStore = useThemeStore();
 						<MoonSharp v-else/>
 					</NIcon>
 				</NButton>
-				<a href="#" style="display: inline-flex; align-items: center; line-height: 1;">
+				<a href="https://github.com/DenisHikk/habr-articlies-to-md" style="display: inline-flex; align-items: center; line-height: 1;">
 					<NIcon :size=24>
 						<LogoGithub />
 					</NIcon>
