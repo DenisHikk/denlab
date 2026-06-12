@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-        '/converter': {
+        '/api': {
 			target: 'http://localhost:8081/',
 			changeOrigin: true
 		}

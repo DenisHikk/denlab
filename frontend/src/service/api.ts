@@ -4,7 +4,7 @@ export interface MarkdownHabr {
 }
 
 export async function apiGetMarkdownFromLink(url: string): Promise<MarkdownHabr> {
-	const resp = await fetch('/converter', {
+	const resp = await fetch('/api/converter', {
 		method: 'POST',
 		body: JSON.stringify({ url }),
 		headers: {

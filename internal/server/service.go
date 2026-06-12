@@ -37,10 +37,12 @@ func New(ctx context.Context, staticFS fs.FS, port int) *Service {
 }
 
 func (s *Service) SetupRoutes() {
-	s.mux.HandleFunc("GET /health", handlers.HandleCheckhealth)
-	s.mux.HandleFunc("POST /converter", handlers.HandleConverter)
+	apiMux := http.NewServeMux()
+	apiMux.HandleFunc("GET /health", handlers.HandleCheckhealth)
+	apiMux.HandleFunc("POST /converter", handlers.HandleConverter)
 
-	s.mux.HandleFunc("GET /", handlers.StaticSPAHandler(s.staticFS))
+	s.mux.Handle("/api/", http.StripPrefix("/api", apiMux))
+	s.mux.HandleFunc("GET /{$}", handlers.StaticSPAHandler(s.staticFS))
 }
 
 func (s *Service) Start() error {
