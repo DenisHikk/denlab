@@ -5,12 +5,16 @@ import { useThemeStore } from '@/stores/theme';
 
 const themeStore = useThemeStore();
 
+const props = defineProps<{
+	title: string
+}>();
+
 </script>
 
 <template>
 	<NLayoutHeader :bordered="true">
 		<NFlex justify="space-around" align="center">
-			<h1>Habr Article to Markdown</h1>
+			<h1>{{ props.title }}</h1>
 			<NFlex justify="space-around" align="center">
 				<NButton @click="themeStore.toggleTheme" :bordered="false">
 					<NIcon :size=24>
