@@ -8,7 +8,7 @@ import HeaderComponent from '@/components/HeaderComponent.vue';
 
 const themeStore = useThemeStore();
 const route = useRoute();
-const pageTitle = computed(() => route.meta.title || 'Unknow page');
+const pageTitle = computed(() => String(route.meta.title || 'Unknow page'));
 </script>
 
 <template>
