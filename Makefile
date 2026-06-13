@@ -1,4 +1,4 @@
-BINARY_NAME = habr-to-md-service
+BINARY_NAME = denlab
 BACKEND_DIR = .
 FRONTEND_DIR = ./frontend
 
