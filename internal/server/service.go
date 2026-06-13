@@ -42,7 +42,7 @@ func (s *Service) SetupRoutes() {
 	apiMux.HandleFunc("POST /converter", handlers.HandleConverter)
 
 	s.mux.Handle("/api/", http.StripPrefix("/api", apiMux))
-	s.mux.HandleFunc("GET /{$}", handlers.StaticSPAHandler(s.staticFS))
+	s.mux.HandleFunc("/", handlers.StaticSPAHandler(s.staticFS))
 }
 
 func (s *Service) Start() error {
