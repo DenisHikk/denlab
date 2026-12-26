@@ -11,27 +11,28 @@ import (
 )
 
 type Service struct {
-	ctx context.Context
-	srv *http.Server
-	mux *http.ServeMux
+	ctx      context.Context
+	srv      *http.Server
+	mux      *http.ServeMux
 	staticFS fs.FS
 }
 
 func New(ctx context.Context, staticFS fs.FS, port int) *Service {
 	mux := http.NewServeMux()
 	addr := ":" + strconv.Itoa(port)
-	srv := &http.Server {
-		Addr: addr, 
-		Handler: mux,
-		ReadTimeout: 10 * time.Second,
-		WriteTimeout: 15 * time.Second,
-		IdleTimeout: 60 * time.Second,
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           mux,
+		ReadTimeout:       10 * time.Second,
+		ReadHeaderTimeout: 5 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 
-	return &Service {
-		ctx: ctx,
-		srv: srv,
-		mux: mux,
+	return &Service{
+		ctx:      ctx,
+		srv:      srv,
+		mux:      mux,
 		staticFS: staticFS,
 	}
 }
@@ -48,7 +49,7 @@ func (s *Service) SetupRoutes() {
 func (s *Service) Start() error {
 	go func() {
 		<-s.ctx.Done()
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5 * time.Second)
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		s.srv.Shutdown(shutdownCtx)
 	}()
