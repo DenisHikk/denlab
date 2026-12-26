@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://denlab.dev/</loc>
+  </url>
+  <url>
+    <loc>https://denlab.dev/projects</loc>
+  </url>
+  <url>
+    <loc>https://denlab.dev/blog</loc>
+  </url>
+  <url>
+    <loc>https://denlab.dev/blog/single-binary-portfolio</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://denlab.dev/blog/self-hosted-forgejo</loc>
+    <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://denlab.dev/blog/rate-limiting-in-go</loc>
+    <lastmod>2026-10-05</lastmod>
+  </url>
+</urlset>

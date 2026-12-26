@@ -1,0 +1,176 @@
+{
+  "projects": [
+    {
+      "name": "artreader",
+      "description": "Читалка PDF и EPUB.",
+      "url": "https://github.com/DenisHikk/artreader",
+      "language": "TypeScript",
+      "tags": [
+        "TypeScript"
+      ],
+      "stars": 6,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2025-08-17",
+      "cover": [
+        "#7C3AED",
+        "#A855F7"
+      ]
+    },
+    {
+      "name": "denlab",
+      "description": "Личное портфолио и технический блог в одном Go-бинарнике со встроенным Vue 3 и Markdown.",
+      "url": "https://github.com/DenisHikk/denlab",
+      "language": "Vue",
+      "tags": [
+        "Go",
+        "Vue 3",
+        "TypeScript"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2026-06-13",
+      "cover": [
+        "#4F46E5",
+        "#0EA5E9"
+      ]
+    },
+    {
+      "name": "domain-probe-exporter",
+      "description": "Экспортёр для проверки доменов.",
+      "url": "https://github.com/DenisHikk/domain-probe-exporter",
+      "language": "Go",
+      "tags": [
+        "Go"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2026-12-04",
+      "cover": [
+        "#1D4ED8",
+        "#38BDF8"
+      ]
+    },
+    {
+      "name": "testing_php",
+      "description": "Проект для тестирования PHP.",
+      "url": "https://github.com/DenisHikk/testing_php",
+      "language": "PHP",
+      "tags": [
+        "PHP"
+      ],
+      "stars": 2,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-10-11",
+      "cover": [
+        "#4F46E5",
+        "#0EA5E9"
+      ]
+    },
+    {
+      "name": "div-raycasting",
+      "description": "Небольшой рейкастинг на div — просто ради развлечения.",
+      "url": "https://github.com/DenisHikk/div-raycasting",
+      "language": "JavaScript",
+      "tags": [
+        "JavaScript"
+      ],
+      "stars": 1,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-04-21",
+      "cover": [
+        "#334155",
+        "#64748B"
+      ]
+    },
+    {
+      "name": "insider-module",
+      "description": "Модуль для Insider.",
+      "url": "https://github.com/DenisHikk/insider-module",
+      "language": "Python",
+      "tags": [
+        "Python"
+      ],
+      "stars": 1,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-19",
+      "cover": [
+        "#B45309",
+        "#F59E0B"
+      ]
+    },
+    {
+      "name": "nvim-config-len",
+      "description": "Моя конфигурация Neovim.",
+      "url": "https://github.com/DenisHikk/nvim-config-len",
+      "language": "Lua",
+      "tags": [
+        "Lua"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2026-06-10",
+      "cover": [
+        "#0F766E",
+        "#14B8A6"
+      ]
+    },
+    {
+      "name": "password_store",
+      "description": "Простое хранилище паролей.",
+      "url": "https://github.com/DenisHikk/password_store",
+      "language": "Go",
+      "tags": [
+        "Go"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-15",
+      "cover": [
+        "#BE123C",
+        "#FB7185"
+      ]
+    },
+    {
+      "name": "test-playwright",
+      "description": "Тестовый проект на Playwright.",
+      "url": "https://github.com/DenisHikk/test-playwright",
+      "language": "TypeScript",
+      "tags": [
+        "TypeScript"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-07",
+      "cover": [
+        "#1D4ED8",
+        "#38BDF8"
+      ]
+    },
+    {
+      "name": "tunnel-manager",
+      "description": "Менеджер туннелей.",
+      "url": "https://github.com/DenisHikk/tunnel-manager",
+      "language": "Go",
+      "tags": [
+        "Go"
+      ],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2026-09-12",
+      "cover": [
+        "#BE123C",
+        "#FB7185"
+      ]
+    }
+  ]
+}
