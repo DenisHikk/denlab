@@ -11,7 +11,6 @@ const emit = defineEmits<{
 }>();
 
 const message = useMessage();
-const markdown = ref('');
 const loading = ref(false);
 const url = ref('');
 
@@ -22,10 +21,15 @@ async function handleConvert() {
 		return;
 	}
 	loading.value = true;
-	markdown.value = '';
-	const result = await apiGetMarkdownFromLink(url.value);
-	emit('convert', result);
-	loading.value = false;
+	try {
+		const result = await apiGetMarkdownFromLink(url.value);
+		emit('convert', result);
+	} catch (err) {
+		const text = err instanceof Error && err.message ? err.message : '';
+		message.error(text || 'Не удалось преобразовать статью');
+	} finally {
+		loading.value = false;
+	}
 }
 </script>
 
