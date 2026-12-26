@@ -2,121 +2,123 @@
   "projects": [
     {
       "name": "denlab",
-      "description": "Personal portfolio and technical blog packed into a single Go binary with embedded Vue 3 SPA and Markdown content.",
+      "description": "Личное портфолио и технический блог в одном Go-бинарнике со встроенным Vue 3 и Markdown.",
       "url": "https://github.com/DenisHikk/denlab",
-      "source": "github",
-      "language": "Go",
-      "tags": [
-        "Go",
-        "Vue 3",
-        "TypeScript"
-      ],
-      "stars": 24,
+      "language": "Vue",
+      "tags": ["Go", "Vue 3", "TypeScript"],
+      "stars": 0,
       "status": "active",
       "featured": true,
-      "updated_at": "2026-12-26",
-      "cover": [
-        "#4F46E5",
-        "#0EA5E9"
-      ]
+      "updated_at": "2026-06-13",
+      "cover": ["#4F46E5", "#0EA5E9"]
     },
     {
-      "name": "go-rate-limiter",
-      "description": "Tiny per-IP token bucket middleware for net/http with periodic cleanup and zero external storage.",
-      "url": "https://github.com/DenisHikk/go-rate-limiter",
-      "source": "github",
-      "language": "Go",
-      "tags": [
-        "Go",
-        "Backend"
-      ],
-      "stars": 15,
+      "name": "artreader",
+      "description": "Читалка PDF и EPUB.",
+      "url": "https://github.com/DenisHikk/artreader",
+      "language": "TypeScript",
+      "tags": ["TypeScript"],
+      "stars": 6,
       "status": "active",
       "featured": true,
-      "updated_at": "2026-11-22",
-      "cover": [
-        "#7C3AED",
-        "#A855F7"
-      ]
+      "updated_at": "2025-08-17",
+      "cover": ["#7C3AED", "#A855F7"]
     },
     {
-      "name": "forgejo-runner",
-      "description": "Lightweight self-hosted CI runner setup for Forgejo with Docker socket isolation and automatic cleanup.",
-      "url": "https://git.denlab.dev/denis/forgejo-runner",
-      "source": "forgejo",
-      "language": "Shell",
-      "tags": [
-        "Shell",
-        "Docker",
-        "Forgejo"
-      ],
-      "stars": 8,
+      "name": "domain-probe-exporter",
+      "description": "Экспортёр для проверки доменов.",
+      "url": "https://github.com/DenisHikk/domain-probe-exporter",
+      "language": "Go",
+      "tags": ["Go"],
+      "stars": 0,
       "status": "active",
       "featured": true,
-      "updated_at": "2026-12-10",
-      "cover": [
-        "#0F766E",
-        "#14B8A6"
-      ]
+      "updated_at": "2026-12-04",
+      "cover": ["#1D4ED8", "#38BDF8"]
     },
     {
-      "name": "habr-to-md",
-      "description": "Go service that fetches Habr articles and converts them to clean Markdown with caching and URL validation.",
-      "url": "https://github.com/DenisHikk/habr-articlies-to-md",
-      "source": "github",
-      "language": "Go",
-      "tags": [
-        "Go",
-        "Vue 3",
-        "TypeScript"
-      ],
-      "stars": 11,
-      "status": "archived",
-      "featured": false,
-      "updated_at": "2026-08-14",
-      "cover": [
-        "#B45309",
-        "#F59E0B"
-      ]
-    },
-    {
-      "name": "homelab",
-      "description": "Infrastructure as code for my home server: Caddy, Forgejo, monitoring and backups in one compose stack.",
-      "url": "https://git.denlab.dev/denis/homelab",
-      "source": "forgejo",
-      "language": "Shell",
-      "tags": [
-        "Shell",
-        "Docker",
-        "Self-hosted"
-      ],
-      "stars": 5,
+      "name": "testing_php",
+      "description": "Проект для тестирования PHP.",
+      "url": "https://github.com/DenisHikk/testing_php",
+      "language": "PHP",
+      "tags": ["PHP"],
+      "stars": 2,
       "status": "active",
       "featured": false,
-      "updated_at": "2026-11-05",
-      "cover": [
-        "#334155",
-        "#64748B"
-      ]
+      "updated_at": "2025-10-11",
+      "cover": ["#4F46E5", "#0EA5E9"]
     },
     {
-      "name": "dotfiles",
-      "description": "Tmux, Neovim and shell configuration tuned for Go development with a one-command bootstrap script.",
-      "url": "https://github.com/DenisHikk/dotfiles",
-      "source": "github",
-      "language": "Shell",
-      "tags": [
-        "Shell",
-        "Neovim"
-      ],
-      "stars": 3,
-      "status": "wip",
+      "name": "div-raycasting",
+      "description": "Небольшой рейкастинг на div — просто ради развлечения.",
+      "url": "https://github.com/DenisHikk/div-raycasting",
+      "language": "JavaScript",
+      "tags": ["JavaScript"],
+      "stars": 1,
+      "status": "active",
       "featured": false,
-      "updated_at": "2026-12-01",
-      "cover": [
-        "#BE123C",
-        "#FB7185"
-      ]
+      "updated_at": "2025-04-21",
+      "cover": ["#334155", "#64748B"]
+    },
+    {
+      "name": "insider-module",
+      "description": "Модуль для Insider.",
+      "url": "https://github.com/DenisHikk/insider-module",
+      "language": "Python",
+      "tags": ["Python"],
+      "stars": 1,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-19",
+      "cover": ["#B45309", "#F59E0B"]
+    },
+    {
+      "name": "nvim-config-len",
+      "description": "Моя конфигурация Neovim.",
+      "url": "https://github.com/DenisHikk/nvim-config-len",
+      "language": "Lua",
+      "tags": ["Lua"],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2026-06-10",
+      "cover": ["#0F766E", "#14B8A6"]
+    },
+    {
+      "name": "password_store",
+      "description": "Простое хранилище паролей.",
+      "url": "https://github.com/DenisHikk/password_store",
+      "language": "Go",
+      "tags": ["Go"],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-15",
+      "cover": ["#BE123C", "#FB7185"]
+    },
+    {
+      "name": "test-playwright",
+      "description": "Тестовый проект на Playwright.",
+      "url": "https://github.com/DenisHikk/test-playwright",
+      "language": "TypeScript",
+      "tags": ["TypeScript"],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2025-11-07",
+      "cover": ["#1D4ED8", "#38BDF8"]
+    },
+    {
+      "name": "tunnel-manager",
+      "description": "Менеджер туннелей.",
+      "url": "https://github.com/DenisHikk/tunnel-manager",
+      "language": "Go",
+      "tags": ["Go"],
+      "stars": 0,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2026-09-12",
+      "cover": ["#BE123C", "#FB7185"]
     }
   ]
 }

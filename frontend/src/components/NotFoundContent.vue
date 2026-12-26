@@ -5,13 +5,13 @@ import { ArrowLeft } from 'lucide-vue-next'
 <template>
 	<section class="not-found">
 		<p class="not-found-code" aria-hidden="true">404</p>
-		<h1 class="not-found-title">Page not found</h1>
+		<h1 class="not-found-title">Страница не найдена</h1>
 		<p class="not-found-text">
-			The page you're looking for doesn't exist or has been moved.
+			Страница, которую вы ищете, не существует или была перемещена.
 		</p>
 		<RouterLink to="/" class="btn btn-primary not-found-action">
 			<ArrowLeft :size="16" :stroke-width="1.75" aria-hidden="true" />
-			Back to home
+			На главную
 		</RouterLink>
 	</section>
 </template>

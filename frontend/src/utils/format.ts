@@ -1,13 +1,23 @@
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-})
+const monthsShort = [
+	'янв',
+	'фев',
+	'мар',
+	'апр',
+	'мая',
+	'июн',
+	'июл',
+	'авг',
+	'сен',
+	'окт',
+	'ноя',
+	'дек',
+]
 
 export function formatDate(isoDate: string): string {
 	const date = new Date(`${isoDate}T00:00:00Z`)
 	if (Number.isNaN(date.getTime())) return isoDate
-	return dateFormatter.format(date)
+	const month = monthsShort[date.getUTCMonth()] ?? ''
+	return `${date.getUTCDate()} ${month} ${date.getUTCFullYear()}`
 }
 
 export function yearOf(isoDate: string): string {
@@ -38,17 +48,11 @@ export function languageColorToken(languageOrTag: string): string {
 }
 
 const statusLabels: Record<string, string> = {
-	active: 'Active',
-	archived: 'Archived',
-	wip: 'WIP',
+	active: 'Активен',
+	archived: 'В архиве',
+	wip: 'В работе',
 }
 
 export function statusLabel(status: string): string {
 	return statusLabels[status] ?? status
-}
-
-export function sourceLabel(source: string): string {
-	if (source === 'github') return 'GitHub'
-	if (source === 'forgejo') return 'Forgejo'
-	return source
 }

@@ -5,31 +5,31 @@ const routes = [
 		path: '/',
 		name: 'home',
 		component: () => import('@/views/HomeView.vue'),
-		meta: { title: 'DenLab — Denis, Go developer & self-hosted enthusiast' },
+		meta: { title: 'DenLab — Денис, Go-разработчик и энтузиаст self-hosted' },
 	},
 	{
 		path: '/projects',
 		name: 'projects',
 		component: () => import('@/views/ProjectsView.vue'),
-		meta: { title: 'Projects — DenLab' },
+		meta: { title: 'Проекты — DenLab' },
 	},
 	{
 		path: '/blog',
 		name: 'blog',
 		component: () => import('@/views/BlogListView.vue'),
-		meta: { title: 'Writing — DenLab' },
+		meta: { title: 'Статьи — DenLab' },
 	},
 	{
 		path: '/blog/:slug',
 		name: 'blog-post',
 		component: () => import('@/views/BlogPostView.vue'),
-		meta: { title: 'Writing — DenLab' },
+		meta: { title: 'Статьи — DenLab' },
 	},
 	{
 		path: '/:pathMatch(.*)*',
 		name: 'not-found',
 		component: () => import('@/views/NotFoundView.vue'),
-		meta: { title: 'Page not found — DenLab' },
+		meta: { title: 'Страница не найдена — DenLab' },
 	},
 ]
 

@@ -1,86 +1,82 @@
 # DenLab
 
-Personal portfolio and technical blog packed into a single Go binary. The Go backend serves an embedded Vue 3 SPA, JSON API, Markdown articles, project data, RSS, `robots.txt` and `sitemap.xml`. No database and no runtime calls to external APIs.
+Личное портфолио и технический блог, упакованные в один Go-бинарник. Go-бэкенд отдаёт встроенное Vue 3 SPA, JSON API, Markdown-статьи, данные проектов, `robots.txt` и `sitemap.xml`. Без базы данных и без обращений к внешним API в рантайме.
 
-## Features
+## Возможности
 
-- **Home** — hero, three featured projects, three latest posts.
-- **Projects** — filter by source (All / GitHub / Forgejo), search, responsive card grid.
-- **Writing** — tag filters, pagination, article reading view with Markdown rendering, syntax highlighting, code block copy button, line numbers and a sticky table of contents.
-- **Custom 404** — rendered by Vue and served with HTTP 404 status for unknown routes and missing posts.
-- **Themes** — light and dark palettes driven by design tokens (`frontend/src/config/theme-overrides.ts`).
-- **SEO** — per-route title/description/Open Graph injection on the server, canonical URLs, `robots.txt`, `sitemap.xml`, RSS feed.
-- **Hardening** — rate limiting (60 requests/minute per IP, `golang.org/x/time/rate`), CSP and security headers, cache headers, JSON logs only for 5xx and slow requests.
+- **Главная** — приветствие, три избранных проекта, три последние статьи.
+- **Проекты** — поиск и адаптивная сетка карточек. Данные берутся только из публичных репозиториев GitHub.
+- **Статьи** — фильтр по тегам, пагинация, чтение статей с рендерингом Markdown, подсветкой синтаксиса, копированием блоков кода, номерами строк и липким содержанием.
+- **Страница 404** — отрисовывается Vue и отдаётся с HTTP-статусом 404 для неизвестных маршрутов и статей.
+- **Темы** — светлая и тёмная палитры на основе токенов (`frontend/src/config/theme-overrides.ts`).
+- **SEO** — серверная подстановка title/description/Open Graph для каждого маршрута, canonical-ссылки, `robots.txt`, `sitemap.xml`.
+- **Защита** — rate limit 60 запросов в минуту на IP (`golang.org/x/time/rate`), CSP и security-заголовки, cache-заголовки, JSON-логи только для 5xx и медленных запросов.
 
-## Requirements
+## Требования
 
 - Go 1.26+
 - [Bun](https://bun.sh)
 
-## Build & run
+## Сборка и запуск
 
 ```bash
-make all     # fetch project data, generate SEO files, build frontend, build ./denlab
+make all     # получить данные проектов, сгенерировать SEO-файлы, собрать фронтенд и ./denlab
 ./denlab -port 8081
 ```
 
-`make all` steps:
-1. `go run ./cmd/fetchprojects` — fetches repository metadata from GitHub/Forgejo into `data/projects.json`. If a source is unavailable, existing data is preserved. Use `OFFLINE=1 make all` to skip network completely.
-2. `go run ./cmd/genseo` — generates `frontend/public/robots.txt` and `frontend/public/sitemap.xml`.
-3. `bun install && bun run build` in `frontend/`.
-4. `go build -ldflags="-s -w" -o denlab .` (embeds `frontend/dist`, `data/`, `content/`).
+Шаги `make all`:
+1. `go run ./cmd/fetchprojects` — получает метаданные публичных репозиториев GitHub в `data/projects.json`. Если GitHub недоступен, существующие данные сохраняются. Для сборки без сети используйте `OFFLINE=1 make all`.
+2. `go run ./cmd/genseo` — генерирует `frontend/public/robots.txt` и `frontend/public/sitemap.xml`.
+3. `bun install && bun run build` в `frontend/`.
+4. `go build -ldflags="-s -w" -o denlab .` (встраивает `frontend/dist`, `data/` и `content/`).
 
-Development:
+Разработка:
 
 ```bash
-make dev-backend    # go run . on :8081
-make dev-frontend   # Vite dev server, proxies /api and /rss.xml to :8081
+make dev-backend    # go run . на :8081
+make dev-frontend   # Vite dev server, проксирует /api на :8081
 make test           # go test ./internal/... ./cmd/...
 ```
 
-### Build-time environment variables
+### Переменные окружения сборки
 
-| Variable | Default | Purpose |
+| Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `SITE_URL` | `https://denlab.dev` | Public URL used for canonical links, sitemap, RSS. Runtime flag `-site-url` overrides it for server responses. |
-| `GITHUB_USER` | `DenisHikk` | GitHub user whose public repositories are fetched. |
-| `GITHUB_TOKEN` | — | Optional token to raise GitHub API rate limits. |
-| `FORGEJO_URL` | — | Forgejo base URL, e.g. `https://git.example.com`. If unset, Forgejo fetch is skipped and existing entries are kept. |
-| `FORGEJO_USER` | `denis` | Forgejo user whose repositories are fetched. |
-| `FORGEJO_TOKEN` | — | Optional token for private repositories. |
-| `OFFLINE` | — | Set to `1` to skip network fetching. |
+| `SITE_URL` | `https://denlab.dev` | Публичный URL для canonical-ссылок и sitemap. Флаг `-site-url` переопределяет его для ответов сервера. |
+| `GITHUB_USER` | `DenisHikk` | Пользователь GitHub, чьи публичные репозитории загружаются. |
+| `GITHUB_TOKEN` | — | Необязательный токен для повышения лимита GitHub API. |
+| `OFFLINE` | — | Установите `1`, чтобы пропустить сетевую загрузку. |
 
-## Routes
+## Маршруты
 
-| Route | Description |
+| Маршрут | Описание |
 |---|---|
-| `GET /`, `/projects`, `/blog`, `/blog/:slug` | SPA pages (server injects meta tags; unknown paths return 404) |
-| `GET /api/health` | Health check |
-| `GET /api/projects` | Projects from `data/projects.json` |
-| `GET /api/posts` | Post summaries |
-| `GET /api/posts/{slug}` | Full post |
-| `GET /rss.xml` | RSS feed |
-| `GET /robots.txt`, `/sitemap.xml` | SEO files |
+| `GET /`, `/projects`, `/blog`, `/blog/:slug` | Страницы SPA (сервер подставляет мета-теги; неизвестные пути возвращают 404) |
+| `GET /api/health` | Проверка состояния |
+| `GET /api/projects` | Проекты из `data/projects.json` |
+| `GET /api/posts` | Список статей |
+| `GET /api/posts/{slug}` | Полная статья |
+| `GET /robots.txt`, `/sitemap.xml` | SEO-файлы |
 
-## Content
+## Контент
 
-Articles live in `content/blog/*.md` with frontmatter:
+Статьи лежат в `content/blog/*.md` с frontmatter:
 
 ```markdown
 ---
-title: "Post title"
-description: "Short description"
+title: "Заголовок статьи"
+description: "Короткое описание"
 date: 2026-12-26
 tags: [Go, Vue]
 ---
-Markdown body...
+Тело статьи в Markdown...
 ```
 
-Projects live in `data/projects.json`; fields `status`, `featured`, `cover` and `tags` are preserved by the fetch script as curated metadata.
+Проекты лежат в `data/projects.json`. Поля `description`, `status`, `featured`, `cover` и `tags` для существующих репозиториев сохраняются как курируемые при обновлении данных; список проектов всегда формируется только из реальных репозиториев GitHub.
 
-## Deployment
+## Деплой
 
-Run the binary under systemd and terminate TLS with Caddy or Nginx on `localhost:8081`. The app trusts `X-Forwarded-For` / `X-Real-IP` only when the request arrives from a loopback or private proxy address, so per-IP rate limiting works behind a reverse proxy. Example Caddyfile:
+Запускайте бинарник через systemd и завершайте TLS на Caddy или Nginx на `localhost:8081`. Приложение доверяет `X-Forwarded-For` / `X-Real-IP` только от loopback/private прокси, поэтому rate limit по IP корректно работает за reverse proxy. Пример Caddyfile:
 
 ```
 denlab.dev {

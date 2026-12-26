@@ -129,7 +129,7 @@ markdownIt.renderer.rules.fence = (tokens, idx) => {
 	const languageLabel = lang || 'text'
 	return `<div class="code-block">
 <figure class="code-figure">
-<figcaption class="code-header"><span class="code-lang">${escapeHtml(languageLabel)}</span><button class="code-copy" type="button" aria-label="Copy code" title="Copy code">${copyIconSvg}${checkIconSvg}</button></figcaption>
+<figcaption class="code-header"><span class="code-lang">${escapeHtml(languageLabel)}</span><button class="code-copy" type="button" aria-label="Скопировать код" title="Скопировать код">${copyIconSvg}${checkIconSvg}</button></figcaption>
 <div class="code-scroll"><div class="code-gutter" aria-hidden="true">${gutter}</div><pre class="code-pre"><code class="hljs language-${escapeHtml(languageLabel)}">${highlighted}</code></pre></div>
 </figure>
 </div>`

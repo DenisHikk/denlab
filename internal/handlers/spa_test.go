@@ -42,11 +42,11 @@ func TestSPARoutesAndMeta(t *testing.T) {
 		wantBody   string
 	}{
 		{"/", http.StatusOK, "<title>DenLab"},
-		{"/projects", http.StatusOK, "Projects — DenLab"},
-		{"/blog", http.StatusOK, "Writing — DenLab"},
+		{"/projects", http.StatusOK, "Проекты — DenLab"},
+		{"/blog", http.StatusOK, "Статьи — DenLab"},
 		{"/blog/hello", http.StatusOK, "Hello — DenLab"},
-		{"/blog/missing", http.StatusNotFound, "Page not found"},
-		{"/does-not-exist", http.StatusNotFound, "Page not found"},
+		{"/blog/missing", http.StatusNotFound, "Страница не найдена"},
+		{"/does-not-exist", http.StatusNotFound, "Страница не найдена"},
 	}
 	for _, tc := range cases {
 		req := httptest.NewRequest(http.MethodGet, tc.path, nil)

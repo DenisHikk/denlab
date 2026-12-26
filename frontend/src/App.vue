@@ -13,7 +13,7 @@ const route = useRoute()
 	<NConfigProvider :theme="themeStore.currentTheme" :theme-overrides="themeStore.currentOverrides">
 		<NMessageProvider>
 			<NGlobalStyle />
-			<a class="skip-link" href="#main-content">Skip to content</a>
+			<a class="skip-link" href="#main-content">Перейти к содержанию</a>
 			<div class="app-shell">
 				<HeaderComponent />
 				<main id="main-content" class="app-main" tabindex="-1">

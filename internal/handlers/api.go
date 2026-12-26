@@ -1,12 +1,9 @@
 package handlers
 
 import (
-	"encoding/xml"
 	"fmt"
-	"log/slog"
 	"net/http"
 	"strings"
-	"time"
 
 	"github.com/DenisHikk/habr-articlies-to-md/internal/content"
 )
@@ -36,70 +33,10 @@ func (a *API) HandlePost(w http.ResponseWriter, r *http.Request) {
 	slug := r.PathValue("slug")
 	post, ok := a.store.Post(slug)
 	if !ok {
-		ErrorJSON(w, http.StatusNotFound, "post not found")
+		ErrorJSON(w, http.StatusNotFound, "Статья не найдена")
 		return
 	}
 	ResponseJSON(w, http.StatusOK, Response{Status: "OK", Data: post})
-}
-
-type rssFeed struct {
-	XMLName xml.Name   `xml:"rss"`
-	Version string     `xml:"version,attr"`
-	Channel rssChannel `xml:"channel"`
-}
-
-type rssChannel struct {
-	Title       string    `xml:"title"`
-	Link        string    `xml:"link"`
-	Description string    `xml:"description"`
-	Language    string    `xml:"language"`
-	Items       []rssItem `xml:"item"`
-}
-
-type rssItem struct {
-	Title       string `xml:"title"`
-	Link        string `xml:"link"`
-	GUID        string `xml:"guid"`
-	Description string `xml:"description"`
-	PubDate     string `xml:"pubDate"`
-}
-
-func (a *API) HandleRSS(w http.ResponseWriter, r *http.Request) {
-	items := make([]rssItem, 0, len(a.store.Posts))
-	for _, p := range a.store.Posts {
-		link := fmt.Sprintf("%s/blog/%s", a.siteURL, p.Slug)
-		pubDate := p.Date
-		if t, err := time.Parse("2006-01-02", p.Date); err == nil {
-			pubDate = t.UTC().Format(time.RFC1123Z)
-		}
-		items = append(items, rssItem{
-			Title:       p.Title,
-			Link:        link,
-			GUID:        link,
-			Description: p.Description,
-			PubDate:     pubDate,
-		})
-	}
-	feed := rssFeed{
-		Version: "2.0",
-		Channel: rssChannel{
-			Title:       "DenLab — Writing",
-			Link:        a.siteURL + "/blog",
-			Description: "Technical notes about Go, self-hosting and building tools.",
-			Language:    "en",
-			Items:       items,
-		},
-	}
-	body, err := xml.MarshalIndent(feed, "", "  ")
-	if err != nil {
-		slog.Error("failed to build rss", "err", err)
-		http.Error(w, "internal error", http.StatusInternalServerError)
-		return
-	}
-	w.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
-	w.Header().Set("Cache-Control", "public, max-age=600")
-	_, _ = w.Write([]byte(xml.Header))
-	_, _ = w.Write(body)
 }
 
 func (a *API) HandleRobots(w http.ResponseWriter, r *http.Request) {

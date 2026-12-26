@@ -26,9 +26,9 @@ async function load() {
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404) {
 			notFound.value = true
-			document.title = 'Page not found — DenLab'
+			document.title = 'Страница не найдена — DenLab'
 		} else {
-			error.value = err instanceof Error ? err.message : 'Failed to load post'
+			error.value = err instanceof Error ? err.message : 'Не удалось загрузить статью'
 		}
 	} finally {
 		loading.value = false
@@ -46,7 +46,7 @@ watch(() => route.params.slug, load)
 		</div>
 
 		<div v-else class="container post-container">
-			<p v-if="loading" class="post-skeleton" aria-label="Loading article">
+			<p v-if="loading" class="post-skeleton" aria-label="Загрузка статьи">
 				<span class="skeleton-line" style="width: 140px; height: 16px"></span>
 				<span class="skeleton-line" style="width: 80%; height: 40px"></span>
 				<span class="skeleton-line" style="width: 50%; height: 16px"></span>
@@ -57,13 +57,13 @@ watch(() => route.params.slug, load)
 
 			<div v-else-if="error" class="error-box">
 				<p>{{ error }}</p>
-				<button type="button" class="btn btn-secondary" @click="load">Retry</button>
+				<button type="button" class="btn btn-secondary" @click="load">Повторить</button>
 			</div>
 
 			<template v-else-if="post">
 				<RouterLink to="/blog" class="back-link">
 					<ArrowLeft :size="16" :stroke-width="1.75" aria-hidden="true" />
-					Back to all posts
+					Ко всем статьям
 				</RouterLink>
 
 				<header class="article-header">
@@ -71,7 +71,7 @@ watch(() => route.params.slug, load)
 					<div class="article-meta">
 						<span>{{ formatDate(post.date) }}</span>
 						<span aria-hidden="true">·</span>
-						<span>{{ post.reading_time }} min read</span>
+						<span>{{ post.reading_time }} мин чтения</span>
 						<template v-if="post.tags.length">
 							<span aria-hidden="true">·</span>
 							<span class="article-tags">

@@ -5,25 +5,15 @@ import { FolderOpen, Search } from 'lucide-vue-next'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { getProjects, type Project } from '@/service/api'
 
-type Filter = 'all' | 'github' | 'forgejo'
-
 const projects = ref<Project[]>([])
 const loading = ref(true)
 const error = ref('')
-const activeFilter = ref<Filter>('all')
 const searchQuery = ref('')
-
-const filters: { value: Filter; label: string }[] = [
-	{ value: 'all', label: 'All' },
-	{ value: 'github', label: 'GitHub' },
-	{ value: 'forgejo', label: 'Forgejo' },
-]
 
 const filteredProjects = computed(() => {
 	const query = searchQuery.value.trim().toLowerCase()
+	if (!query) return projects.value
 	return projects.value.filter((project) => {
-		if (activeFilter.value !== 'all' && project.source !== activeFilter.value) return false
-		if (!query) return true
 		const haystack = [
 			project.name,
 			project.description,
@@ -36,7 +26,7 @@ const filteredProjects = computed(() => {
 	})
 })
 
-const hasActiveFilters = computed(() => activeFilter.value !== 'all' || searchQuery.value.trim() !== '')
+const hasActiveFilters = computed(() => searchQuery.value.trim() !== '')
 
 async function load() {
 	loading.value = true
@@ -44,14 +34,13 @@ async function load() {
 	try {
 		projects.value = await getProjects()
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Failed to load projects'
+		error.value = err instanceof Error ? err.message : 'Не удалось загрузить проекты'
 	} finally {
 		loading.value = false
 	}
 }
 
 function clearFilters() {
-	activeFilter.value = 'all'
 	searchQuery.value = ''
 }
 
@@ -63,32 +52,17 @@ onMounted(load)
 		<div class="container">
 			<header class="page-header projects-header">
 				<div>
-					<h1 class="page-title">Projects</h1>
-					<p class="page-subtitle">Things I've built, from weekend hacks to production</p>
+					<h1 class="page-title">Проекты</h1>
+					<p class="page-subtitle">То, что я сделал: от выходных экспериментов до продакшена</p>
 				</div>
 
 				<div class="projects-controls">
-					<div class="filter-tabs" role="tablist" aria-label="Project source filter">
-						<button
-							v-for="filter in filters"
-							:key="filter.value"
-							type="button"
-							role="tab"
-							class="filter-tab"
-							:class="{ 'is-active': activeFilter === filter.value }"
-							:aria-selected="activeFilter === filter.value"
-							@click="activeFilter = filter.value"
-						>
-							{{ filter.label }}
-						</button>
-					</div>
-
 					<div class="search-input">
 						<NInput
 							v-model:value="searchQuery"
-							placeholder="Search..."
+							placeholder="Поиск..."
 							clearable
-							aria-label="Search projects"
+							aria-label="Поиск по проектам"
 						>
 							<template #prefix>
 								<Search :size="16" :stroke-width="1.75" aria-hidden="true" />
@@ -100,10 +74,10 @@ onMounted(load)
 
 			<p v-if="error" class="error-box">
 				{{ error }}
-				<button type="button" class="btn btn-secondary" @click="load">Retry</button>
+				<button type="button" class="btn btn-secondary" @click="load">Повторить</button>
 			</p>
 
-			<div v-if="loading" class="projects-grid" aria-label="Loading projects">
+			<div v-if="loading" class="projects-grid" aria-label="Загрузка проектов">
 				<div v-for="n in 6" :key="n" class="project-skeleton skeleton">
 					<div class="skeleton-cover"></div>
 					<div class="skeleton-body">
@@ -120,10 +94,10 @@ onMounted(load)
 
 			<div v-else class="empty-state">
 				<FolderOpen :size="48" :stroke-width="1.5" class="empty-icon" aria-hidden="true" />
-				<h2 class="empty-title">No projects found</h2>
-				<p class="empty-text">Try a different search query or clear the filters.</p>
+				<h2 class="empty-title">Проекты не найдены</h2>
+				<p class="empty-text">Попробуйте изменить поисковый запрос.</p>
 				<button v-if="hasActiveFilters" type="button" class="btn btn-secondary" @click="clearFilters">
-					Clear filters
+					Сбросить поиск
 				</button>
 			</div>
 		</div>
@@ -140,49 +114,9 @@ onMounted(load)
 .projects-controls {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: var(--space-lg);
 	flex-wrap: wrap;
-}
-
-.filter-tabs {
-	display: flex;
-	align-items: center;
-	gap: var(--space-lg);
-	overflow-x: auto;
-}
-
-.filter-tab {
-	position: relative;
-	padding: 6px 0;
-	border: none;
-	background: transparent;
-	font-size: var(--text-small);
-	line-height: var(--leading-small);
-	font-weight: 500;
-	color: var(--text-secondary);
-	cursor: pointer;
-	white-space: nowrap;
-	transition: color var(--transition-fast) ease;
-}
-
-.filter-tab:hover {
-	color: var(--text-primary);
-}
-
-.filter-tab.is-active {
-	color: var(--text-primary);
-}
-
-.filter-tab.is-active::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: -2px;
-	height: 2px;
-	background-color: var(--accent);
-	border-radius: 1px;
 }
 
 .search-input {
@@ -267,13 +201,7 @@ onMounted(load)
 
 @media (max-width: 599px) {
 	.projects-controls {
-		flex-direction: column;
-		align-items: stretch;
-		gap: var(--space-md);
-	}
-
-	.filter-tabs {
-		gap: var(--space-md);
+		justify-content: flex-start;
 	}
 
 	.search-input {

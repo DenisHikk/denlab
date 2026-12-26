@@ -13,7 +13,7 @@ defineProps<{
 		<p class="post-meta">
 			<span>{{ formatDate(post.date) }}</span>
 			<span aria-hidden="true">·</span>
-			<span>{{ post.reading_time }} min read</span>
+			<span>{{ post.reading_time }} мин чтения</span>
 			<template v-if="post.tags.length">
 				<span aria-hidden="true">·</span>
 				<span>{{ post.tags.join(', ') }}</span>
@@ -27,7 +27,7 @@ defineProps<{
 		<p class="post-description">{{ post.description }}</p>
 
 		<RouterLink :to="`/blog/${post.slug}`" class="post-more">
-			Read more
+			Читать далее
 			<ArrowRight :size="16" :stroke-width="1.75" aria-hidden="true" />
 		</RouterLink>
 	</article>

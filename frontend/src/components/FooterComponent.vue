@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, GitFork, Github, Rss, Send } from 'lucide-vue-next'
-
-const socialLinks = [
-	{ label: 'GitHub', href: 'https://github.com/DenisHikk', icon: Github, external: true },
-	{ label: 'Forgejo', href: 'https://git.denlab.dev', icon: GitFork, external: true },
-	{ label: 'Telegram', href: 'https://t.me/denlab', icon: Send, external: true },
-	{ label: 'RSS', href: '/rss.xml', icon: Rss, external: false },
-]
+import { ArrowUpRight, Github } from 'lucide-vue-next'
 </script>
 
 <template>
@@ -17,25 +10,23 @@ const socialLinks = [
 					<span class="logo-mark" aria-hidden="true">◆</span>
 					DenLab
 				</RouterLink>
-				<p class="footer-tagline">Built with Go, Vue 3 and too much coffee.</p>
+				<p class="footer-tagline">Сделано на Go, Vue 3 и слишком большом количестве кофе.</p>
 			</div>
 
-			<nav class="footer-links" aria-label="Social links">
+			<nav class="footer-links" aria-label="Ссылки">
 				<a
-					v-for="link in socialLinks"
-					:key="link.label"
-					:href="link.href"
+					href="https://github.com/DenisHikk"
 					class="footer-link"
-					:target="link.external ? '_blank' : undefined"
-					:rel="link.external ? 'noopener noreferrer' : undefined"
+					target="_blank"
+					rel="noopener noreferrer"
 				>
-					<component :is="link.icon" :size="16" :stroke-width="1.75" />
-					{{ link.label }}
-					<ArrowUpRight v-if="link.external" :size="14" :stroke-width="1.75" />
+					<Github :size="16" :stroke-width="1.75" aria-hidden="true" />
+					GitHub
+					<ArrowUpRight :size="14" :stroke-width="1.75" aria-hidden="true" />
 				</a>
 			</nav>
 
-			<p class="footer-copy">© 2026 Denis. Content: CC BY-SA 4.0</p>
+			<p class="footer-copy">© 2026 Денис. Контент: CC BY-SA 4.0</p>
 		</div>
 	</footer>
 </template>
