@@ -1,14 +1,19 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import router from './router/router.ts';
-import naiveui from 'naive-ui';
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/inter/700.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/500.css'
+import './styles/main.css'
 
-import App from './App.vue';
+import router from './router/router'
+import App from './App.vue'
 
 const app = createApp(App)
 
 app.use(router)
 app.use(createPinia())
-app.use(naiveui)
 
 app.mount('#app')
