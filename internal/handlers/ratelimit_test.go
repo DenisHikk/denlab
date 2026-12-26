@@ -9,11 +9,12 @@ func TestRateLimiter(t *testing.T) {
 	l := newRateLimiter()
 	now := time.Now()
 
-	for i := 0; i < rateLimitRequests; i++ {
+	for i := range rateLimitRequests {
 		if !l.allow("1.2.3.4", now) {
 			t.Fatalf("request %d should be allowed", i+1)
 		}
 	}
+
 	if l.allow("1.2.3.4", now) {
 		t.Fatal("request over limit should be rejected")
 	}
