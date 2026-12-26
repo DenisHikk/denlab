@@ -29,3 +29,6 @@ go.work.sum
 
 frontend/dist
 frontend/node_modules
+
+# Built binary
+/denlab

@@ -1,0 +1,122 @@
+{
+  "projects": [
+    {
+      "name": "denlab",
+      "description": "Personal portfolio and technical blog packed into a single Go binary with embedded Vue 3 SPA and Markdown content.",
+      "url": "https://github.com/DenisHikk/denlab",
+      "source": "github",
+      "language": "Go",
+      "tags": [
+        "Go",
+        "Vue 3",
+        "TypeScript"
+      ],
+      "stars": 24,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2026-12-26",
+      "cover": [
+        "#4F46E5",
+        "#0EA5E9"
+      ]
+    },
+    {
+      "name": "go-rate-limiter",
+      "description": "Tiny per-IP token bucket middleware for net/http with periodic cleanup and zero external storage.",
+      "url": "https://github.com/DenisHikk/go-rate-limiter",
+      "source": "github",
+      "language": "Go",
+      "tags": [
+        "Go",
+        "Backend"
+      ],
+      "stars": 15,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2026-11-22",
+      "cover": [
+        "#7C3AED",
+        "#A855F7"
+      ]
+    },
+    {
+      "name": "forgejo-runner",
+      "description": "Lightweight self-hosted CI runner setup for Forgejo with Docker socket isolation and automatic cleanup.",
+      "url": "https://git.denlab.dev/denis/forgejo-runner",
+      "source": "forgejo",
+      "language": "Shell",
+      "tags": [
+        "Shell",
+        "Docker",
+        "Forgejo"
+      ],
+      "stars": 8,
+      "status": "active",
+      "featured": true,
+      "updated_at": "2026-12-10",
+      "cover": [
+        "#0F766E",
+        "#14B8A6"
+      ]
+    },
+    {
+      "name": "habr-to-md",
+      "description": "Go service that fetches Habr articles and converts them to clean Markdown with caching and URL validation.",
+      "url": "https://github.com/DenisHikk/habr-articlies-to-md",
+      "source": "github",
+      "language": "Go",
+      "tags": [
+        "Go",
+        "Vue 3",
+        "TypeScript"
+      ],
+      "stars": 11,
+      "status": "archived",
+      "featured": false,
+      "updated_at": "2026-08-14",
+      "cover": [
+        "#B45309",
+        "#F59E0B"
+      ]
+    },
+    {
+      "name": "homelab",
+      "description": "Infrastructure as code for my home server: Caddy, Forgejo, monitoring and backups in one compose stack.",
+      "url": "https://git.denlab.dev/denis/homelab",
+      "source": "forgejo",
+      "language": "Shell",
+      "tags": [
+        "Shell",
+        "Docker",
+        "Self-hosted"
+      ],
+      "stars": 5,
+      "status": "active",
+      "featured": false,
+      "updated_at": "2026-11-05",
+      "cover": [
+        "#334155",
+        "#64748B"
+      ]
+    },
+    {
+      "name": "dotfiles",
+      "description": "Tmux, Neovim and shell configuration tuned for Go development with a one-command bootstrap script.",
+      "url": "https://github.com/DenisHikk/dotfiles",
+      "source": "github",
+      "language": "Shell",
+      "tags": [
+        "Shell",
+        "Neovim"
+      ],
+      "stars": 3,
+      "status": "wip",
+      "featured": false,
+      "updated_at": "2026-12-01",
+      "cover": [
+        "#BE123C",
+        "#FB7185"
+      ]
+    }
+  ]
+}
