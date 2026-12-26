@@ -1,40 +1,71 @@
-export interface MarkdownHabr {
-	title: string,
+export interface Project {
+	name: string
+	description: string
+	url: string
+	language: string
+	tags: string[]
+	stars: number
+	status: 'active' | 'archived' | 'wip'
+	featured: boolean
+	updated_at: string
+	cover: string[]
+}
+
+export interface PostSummary {
+	slug: string
+	title: string
+	description: string
+	date: string
+	tags: string[]
+	reading_time: number
+}
+
+export interface Post extends PostSummary {
 	content: string
 }
 
-export async function apiGetMarkdownFromLink(url: string): Promise<MarkdownHabr> {
-	const controller = new AbortController();
-	const timeout = setTimeout(() => controller.abort(), 25000);
+interface ApiResponse<T> {
+	status: string
+	data: T
+	error?: string
+}
 
-	let resp: Response;
-	try {
-		resp = await fetch('/api/converter', {
-			method: 'POST',
-			body: JSON.stringify({ url }),
-			headers: {
-				'Content-type': 'application/json'
-			},
-			signal: controller.signal,
-		});
-	} catch (err) {
-		if (err instanceof DOMException && err.name === 'AbortError') {
-			throw new Error('Превышено время ожидания ответа сервера');
-		}
-		throw err;
-	} finally {
-		clearTimeout(timeout);
+export class ApiError extends Error {
+	status: number
+
+	constructor(status: number, message: string) {
+		super(message)
+		this.name = 'ApiError'
+		this.status = status
 	}
+}
 
+async function request<T>(path: string): Promise<T> {
+	const resp = await fetch(path, {
+		headers: { Accept: 'application/json' },
+	})
 	if (!resp.ok) {
-		const text = await resp.text().catch(() => '');
-		throw new Error(text || `HTTP error!, Status: ${resp.status}`);
+		let message = `Ошибка HTTP: ${resp.status}`
+		try {
+			const body = (await resp.json()) as ApiResponse<unknown>
+			if (body.error) message = body.error
+		} catch {
+			// Ignore non-JSON error bodies.
+		}
+		throw new ApiError(resp.status, message)
 	}
+	const body = (await resp.json()) as ApiResponse<T>
+	return body.data
+}
 
-	const json = await resp.json();
-	const respData: MarkdownHabr = {
-		title: json.data.title,
-		content: json.data.content,
-	}
-	return respData;
+export function getProjects(): Promise<Project[]> {
+	return request<Project[]>('/api/projects')
+}
+
+export function getPosts(): Promise<PostSummary[]> {
+	return request<PostSummary[]>('/api/posts')
+}
+
+export function getPost(slug: string): Promise<Post> {
+	return request<Post>(`/api/posts/${encodeURIComponent(slug)}`)
 }
