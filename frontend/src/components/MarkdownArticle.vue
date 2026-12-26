@@ -59,21 +59,21 @@ function handleClick(event: MouseEvent) {
 	const code = button.closest('.code-block')?.querySelector('pre code')
 	const text = code?.textContent ?? ''
 	if (!navigator.clipboard?.writeText) {
-		message.error('Clipboard is not available')
+		message.error('Буфер обмена недоступен')
 		return
 	}
 	navigator.clipboard
 		.writeText(text)
 		.then(() => {
 			button.classList.add('copied')
-			message.success('Code copied')
+			message.success('Код скопирован')
 			if (copiedTimer) window.clearTimeout(copiedTimer)
 			copiedTimer = window.setTimeout(() => {
 				button.classList.remove('copied')
 			}, 1600)
 		})
 		.catch(() => {
-			message.error('Failed to copy code')
+			message.error('Не удалось скопировать код')
 		})
 }
 
@@ -95,8 +95,8 @@ onBeforeUnmount(() => {
 	<div class="article-layout">
 		<article ref="articleEl" class="article-body" @click="handleClick" v-html="rendered.html"></article>
 
-		<aside v-if="rendered.toc.length" class="toc" aria-label="On this page">
-			<p class="toc-title">On this page</p>
+		<aside v-if="rendered.toc.length" class="toc" aria-label="На этой странице">
+			<p class="toc-title">На этой странице</p>
 			<nav>
 				<ul class="toc-list">
 					<li

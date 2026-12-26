@@ -6,9 +6,9 @@ import vue from '@vitejs/plugin-vue'
 
 function devMetaDefaults(): Plugin {
 	const defaults: Record<string, string> = {
-		'__META_TITLE__': 'DenLab — Denis, Go developer & self-hosted enthusiast',
+		'__META_TITLE__': 'DenLab — Денис, Go-разработчик и энтузиаст self-hosted',
 		'__META_DESCRIPTION__':
-			'Personal portfolio and technical blog of Denis: Go tools, self-hosted infrastructure and notes about building software.',
+			'Личное портфолио и технический блог Дениса: инструменты на Go, self-hosted инфраструктура и заметки о разработке.',
 		'__META_URL__': 'http://localhost:5173/',
 		'__META_TYPE__': 'website',
 	}
@@ -31,10 +31,6 @@ export default defineConfig({
 	server: {
 		proxy: {
 			'/api': {
-				target: 'http://localhost:8081/',
-				changeOrigin: true,
-			},
-			'/rss.xml': {
 				target: 'http://localhost:8081/',
 				changeOrigin: true,
 			},

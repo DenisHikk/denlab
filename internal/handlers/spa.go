@@ -35,7 +35,7 @@ func NewSPA(staticFS fs.FS, store *content.Store, siteURL string) (*SPA, error) 
 
 func (s *SPA) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		http.Error(w, "Метод не поддерживается", http.StatusMethodNotAllowed)
 		return
 	}
 	path := r.URL.Path
@@ -78,16 +78,16 @@ func (s *SPA) metaForPath(path string) (status int, title, description, pageType
 		clean = "/"
 	}
 
-	defaultTitle := "DenLab — Denis, Go developer & self-hosted enthusiast"
-	defaultDescription := "Personal portfolio and technical blog of Denis: Go tools, self-hosted infrastructure and notes about building software."
+	defaultTitle := "DenLab — Денис, Go-разработчик и энтузиаст self-hosted"
+	defaultDescription := "Личное портфолио и технический блог Дениса: инструменты на Go, self-hosted инфраструктура и заметки о разработке."
 
 	switch {
 	case clean == "/":
 		return http.StatusOK, defaultTitle, defaultDescription, "website"
 	case clean == "/projects":
-		return http.StatusOK, "Projects — DenLab", "Things I've built, from weekend hacks to production.", "website"
+		return http.StatusOK, "Проекты — DenLab", "То, что я сделал: от выходных экспериментов до продакшена.", "website"
 	case clean == "/blog":
-		return http.StatusOK, "Writing — DenLab", "Technical notes about Go, Vue, Markdown and self-hosting.", "website"
+		return http.StatusOK, "Статьи — DenLab", "Технические заметки о Go, Vue, Markdown и self-hosted.", "website"
 	case strings.HasPrefix(clean, "/blog/"):
 		slug := strings.TrimPrefix(clean, "/blog/")
 		if slug != "" && !strings.Contains(slug, "/") {
@@ -97,7 +97,7 @@ func (s *SPA) metaForPath(path string) (status int, title, description, pageType
 		}
 	}
 
-	return http.StatusNotFound, "Page not found — DenLab", "The page you're looking for doesn't exist or has been moved.", "website"
+	return http.StatusNotFound, "Страница не найдена — DenLab", "Страница, которую вы ищете, не существует или была перемещена.", "website"
 }
 
 func (s *SPA) injectMeta(template []byte, title, description, canonicalURL, pageType string) []byte {

@@ -55,19 +55,18 @@ func (s *Service) SetupRoutes() {
 	s.mux.HandleFunc("GET /api/projects", api.HandleProjects)
 	s.mux.HandleFunc("GET /api/posts", api.HandlePosts)
 	s.mux.HandleFunc("GET /api/posts/{slug}", api.HandlePost)
-	s.mux.HandleFunc("GET /rss.xml", api.HandleRSS)
 	s.mux.HandleFunc("GET /robots.txt", api.HandleRobots)
 	s.mux.HandleFunc("GET /sitemap.xml", api.HandleSitemap)
 
 	s.mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
-		handlers.ErrorJSON(w, http.StatusNotFound, "not found")
+		handlers.ErrorJSON(w, http.StatusNotFound, "Не найдено")
 	})
 
 	if spa != nil {
 		s.mux.Handle("/", spa)
 	} else {
 		s.mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-			http.Error(w, "Service unavailable", http.StatusServiceUnavailable)
+			http.Error(w, "Сервис недоступен", http.StatusServiceUnavailable)
 		})
 	}
 

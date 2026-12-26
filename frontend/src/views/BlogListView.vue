@@ -9,7 +9,7 @@ const PAGE_SIZE = 2
 const posts = ref<PostSummary[]>([])
 const loading = ref(true)
 const error = ref('')
-const selectedTag = ref('All')
+const selectedTag = ref('Все')
 const currentPage = ref(1)
 
 const tags = computed(() => {
@@ -17,11 +17,11 @@ const tags = computed(() => {
 	for (const post of posts.value) {
 		for (const tag of post.tags) set.add(tag)
 	}
-	return ['All', ...Array.from(set)]
+	return ['Все', ...Array.from(set)]
 })
 
 const filteredPosts = computed(() => {
-	if (selectedTag.value === 'All') return posts.value
+	if (selectedTag.value === 'Все') return posts.value
 	return posts.value.filter((post) => post.tags.includes(selectedTag.value))
 })
 
@@ -49,7 +49,7 @@ async function load() {
 	try {
 		posts.value = await getPosts()
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Failed to load posts'
+		error.value = err instanceof Error ? err.message : 'Не удалось загрузить статьи'
 	} finally {
 		loading.value = false
 	}
@@ -62,11 +62,11 @@ onMounted(load)
 	<div class="page">
 		<div class="blog-container">
 			<header class="page-header">
-				<h1 class="page-title">Writing</h1>
-				<p class="page-subtitle">Technical notes on Go, Vue, Markdown and self-hosting.</p>
+				<h1 class="page-title">Статьи</h1>
+				<p class="page-subtitle">Технические заметки о Go, Vue, Markdown и self-hosted.</p>
 			</header>
 
-			<div v-if="!loading && !error && tags.length > 1" class="tag-filters" aria-label="Filter by tag">
+			<div v-if="!loading && !error && tags.length > 1" class="tag-filters" aria-label="Фильтр по тегам">
 				<button
 					v-for="tag in tags"
 					:key="tag"
@@ -82,10 +82,10 @@ onMounted(load)
 
 			<p v-if="error" class="error-box">
 				{{ error }}
-				<button type="button" class="btn btn-secondary" @click="load">Retry</button>
+				<button type="button" class="btn btn-secondary" @click="load">Повторить</button>
 			</p>
 
-			<div v-if="loading" class="posts-skeleton" aria-label="Loading posts">
+			<div v-if="loading" class="posts-skeleton" aria-label="Загрузка статей">
 				<div v-for="n in 2" :key="n" class="skeleton-post">
 					<div class="skeleton-line" style="width: 40%"></div>
 					<div class="skeleton-line" style="width: 85%; height: 28px"></div>
@@ -99,17 +99,19 @@ onMounted(load)
 
 			<div v-else class="empty-state">
 				<FileText :size="48" :stroke-width="1.5" class="empty-icon" aria-hidden="true" />
-				<h2 class="empty-title">No posts found</h2>
-				<p class="empty-text">There are no articles for this tag yet.</p>
-				<button type="button" class="btn btn-secondary" @click="selectedTag = 'All'">Show all posts</button>
+				<h2 class="empty-title">Статей пока нет</h2>
+				<p class="empty-text">По этому тегу пока нет статей.</p>
+				<button type="button" class="btn btn-secondary" @click="selectedTag = 'Все'">
+					Показать все статьи
+				</button>
 			</div>
 
-			<nav v-if="!loading && !error && totalPages > 1" class="pagination" aria-label="Pagination">
+			<nav v-if="!loading && !error && totalPages > 1" class="pagination" aria-label="Пагинация">
 				<button
 					type="button"
 					class="page-btn"
 					:disabled="currentPage === 1"
-					aria-label="Previous page"
+					aria-label="Предыдущая страница"
 					@click="goToPage(currentPage - 1)"
 				>
 					<ChevronLeft :size="16" :stroke-width="1.75" aria-hidden="true" />
@@ -129,7 +131,7 @@ onMounted(load)
 					type="button"
 					class="page-btn"
 					:disabled="currentPage === totalPages"
-					aria-label="Next page"
+					aria-label="Следующая страница"
 					@click="goToPage(currentPage + 1)"
 				>
 					<ChevronRight :size="16" :stroke-width="1.75" aria-hidden="true" />

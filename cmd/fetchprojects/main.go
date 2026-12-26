@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"hash/fnv"
@@ -38,7 +37,6 @@ type fetchedRepo struct {
 	Name        string
 	Description string
 	URL         string
-	Source      string
 	Language    string
 	Tags        []string
 	Stars       int
@@ -57,35 +55,24 @@ func main() {
 		logger.Warn("existing projects.json not found or invalid, starting fresh", "err", err)
 	}
 
-	bySource := map[string][]content.Project{"github": {}, "forgejo": {}}
-	for _, p := range existing {
-		if _, ok := bySource[p.Source]; ok {
-			bySource[p.Source] = append(bySource[p.Source], p)
-		}
-	}
-
+	projects := existing
 	if !*offline {
 		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 		defer cancel()
 
-		if repos, err := fetchGitHub(ctx); err != nil {
-			logger.Warn("github fetch failed, keeping existing github projects", "err", err)
+		repos, fetchErr := fetchGitHub(ctx)
+		if fetchErr != nil {
+			logger.Warn("github fetch failed, keeping existing projects", "err", fetchErr)
+		} else if len(repos) == 0 {
+			logger.Warn("github returned no repositories, keeping existing projects")
 		} else {
 			logger.Info("github projects fetched", "count", len(repos))
-			bySource["github"] = merge(bySource["github"], repos)
-		}
-
-		if repos, err := fetchForgejo(ctx); err != nil {
-			logger.Warn("forgejo fetch failed, keeping existing forgejo projects", "err", err)
-		} else {
-			logger.Info("forgejo projects fetched", "count", len(repos))
-			bySource["forgejo"] = merge(bySource["forgejo"], repos)
+			projects = merge(existing, repos)
 		}
 	} else {
 		logger.Info("offline mode: keeping existing projects.json")
 	}
 
-	projects := append(bySource["github"], bySource["forgejo"]...)
 	if len(projects) == 0 {
 		logger.Error("no projects available, refusing to write empty projects.json")
 		os.Exit(1)
@@ -128,22 +115,20 @@ func readExisting(path string) ([]content.Project, error) {
 	return pf.Projects, nil
 }
 
+// merge builds the project list strictly from repositories returned by GitHub,
+// preserving curated fields (description, status, featured, cover, tags) for matching names.
 func merge(existing []content.Project, fetched []fetchedRepo) []content.Project {
-	// Preserve curated metadata (status, featured, cover, tags) from existing entries.
 	curated := make(map[string]content.Project, len(existing))
 	for _, p := range existing {
-		curated[p.Source+"/"+p.Name] = p
+		curated[p.Name] = p
 	}
 
-	merged := make([]content.Project, 0, len(existing)+len(fetched))
-	seen := make(map[string]bool)
+	merged := make([]content.Project, 0, len(fetched))
 	for _, repo := range fetched {
-		key := repo.Source + "/" + repo.Name
 		project := content.Project{
 			Name:        repo.Name,
 			Description: repo.Description,
 			URL:         repo.URL,
-			Source:      repo.Source,
 			Language:    repo.Language,
 			Tags:        repo.Tags,
 			Stars:       repo.Stars,
@@ -151,8 +136,8 @@ func merge(existing []content.Project, fetched []fetchedRepo) []content.Project 
 			UpdatedAt:   repo.UpdatedAt,
 			Cover:       coverFor(repo.Name),
 		}
-		if prev, ok := curated[key]; ok {
-			if prev.Description != "" && (project.Description == "" || strings.HasPrefix(prev.Description, "Personal")) {
+		if prev, ok := curated[repo.Name]; ok {
+			if prev.Description != "" {
 				project.Description = prev.Description
 			}
 			if prev.Status != "" {
@@ -167,13 +152,6 @@ func merge(existing []content.Project, fetched []fetchedRepo) []content.Project 
 			}
 		}
 		merged = append(merged, project)
-		seen[key] = true
-	}
-	// Keep existing entries that were not returned (private repos, curated examples, network issues).
-	for _, prev := range existing {
-		if !seen[prev.Source+"/"+prev.Name] {
-			merged = append(merged, prev)
-		}
 	}
 	return merged
 }
@@ -245,55 +223,8 @@ func fetchGitHub(ctx context.Context) ([]fetchedRepo, error) {
 			Name:        r.Name,
 			Description: r.Description,
 			URL:         r.HTMLURL,
-			Source:      "github",
 			Language:    lang,
 			Tags:        normalizeTags(tags),
-			Stars:       r.Stars,
-			UpdatedAt:   datePart(r.UpdatedAt),
-		})
-	}
-	return repos, nil
-}
-
-func fetchForgejo(ctx context.Context) ([]fetchedRepo, error) {
-	base := strings.TrimRight(os.Getenv("FORGEJO_URL"), "/")
-	if base == "" {
-		return nil, errors.New("FORGEJO_URL is not configured")
-	}
-	user := envOr("FORGEJO_USER", "denis")
-	url := fmt.Sprintf("%s/api/v1/users/%s/repos?limit=50", base, user)
-	headers := map[string]string{"User-Agent": "denlab-build"}
-	if token := os.Getenv("FORGEJO_TOKEN"); token != "" {
-		headers["Authorization"] = "token " + token
-	}
-	var raw []struct {
-		Name        string `json:"name"`
-		Description string `json:"description"`
-		HTMLURL     string `json:"html_url"`
-		Language    string `json:"language"`
-		Stars       int    `json:"stars_count"`
-		UpdatedAt   string `json:"updated_at"`
-		Fork        bool   `json:"fork"`
-	}
-	if err := getJSON(ctx, url, headers, &raw); err != nil {
-		return nil, err
-	}
-	repos := make([]fetchedRepo, 0, len(raw))
-	for _, r := range raw {
-		if r.Fork {
-			continue
-		}
-		lang := r.Language
-		if lang == "" {
-			lang = "Other"
-		}
-		repos = append(repos, fetchedRepo{
-			Name:        r.Name,
-			Description: r.Description,
-			URL:         r.HTMLURL,
-			Source:      "forgejo",
-			Language:    lang,
-			Tags:        []string{lang},
 			Stars:       r.Stars,
 			UpdatedAt:   datePart(r.UpdatedAt),
 		})

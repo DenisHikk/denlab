@@ -9,9 +9,9 @@ const route = useRoute()
 const mobileOpen = ref(false)
 
 const navItems = [
-	{ label: 'Home', to: '/' },
-	{ label: 'Projects', to: '/projects' },
-	{ label: 'Blog', to: '/blog' },
+	{ label: 'Главная', to: '/' },
+	{ label: 'Проекты', to: '/projects' },
+	{ label: 'Блог', to: '/blog' },
 ]
 
 function isActive(to: string): boolean {
@@ -30,12 +30,12 @@ watch(
 <template>
 	<header class="header">
 		<div class="container header-inner">
-			<RouterLink to="/" class="logo" aria-label="DenLab home">
+			<RouterLink to="/" class="logo" aria-label="DenLab — на главную">
 				<span class="logo-mark" aria-hidden="true">◆</span>
 				<span>DenLab</span>
 			</RouterLink>
 
-			<nav class="nav-desktop" aria-label="Main navigation">
+			<nav class="nav-desktop" aria-label="Основная навигация">
 				<RouterLink
 					v-for="item in navItems"
 					:key="item.to"
@@ -51,8 +51,8 @@ watch(
 				<button
 					type="button"
 					class="icon-btn"
-					:aria-label="themeStore.isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
-					:title="themeStore.isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+					:aria-label="themeStore.isDarkTheme ? 'Включить светлую тему' : 'Включить тёмную тему'"
+					:title="themeStore.isDarkTheme ? 'Включить светлую тему' : 'Включить тёмную тему'"
 					@click="themeStore.toggleTheme"
 				>
 					<Sun v-if="themeStore.isDarkTheme" :size="20" :stroke-width="1.75" />
@@ -64,7 +64,7 @@ watch(
 					class="github-link"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="GitHub profile"
+					aria-label="Профиль GitHub"
 				>
 					<Github :size="20" :stroke-width="1.75" />
 					<span class="github-text">GitHub</span>
@@ -73,7 +73,7 @@ watch(
 				<button
 					type="button"
 					class="icon-btn burger-btn"
-					:aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
+					:aria-label="mobileOpen ? 'Закрыть меню' : 'Открыть меню'"
 					:aria-expanded="mobileOpen"
 					aria-controls="mobile-nav"
 					@click="mobileOpen = !mobileOpen"
@@ -84,7 +84,7 @@ watch(
 			</div>
 		</div>
 
-		<nav v-if="mobileOpen" id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+		<nav v-if="mobileOpen" id="mobile-nav" class="nav-mobile" aria-label="Мобильная навигация">
 			<div class="container nav-mobile-inner">
 				<RouterLink
 					v-for="item in navItems"

@@ -2,7 +2,6 @@ export interface Project {
 	name: string
 	description: string
 	url: string
-	source: 'github' | 'forgejo'
 	language: string
 	tags: string[]
 	stars: number
@@ -46,7 +45,7 @@ async function request<T>(path: string): Promise<T> {
 		headers: { Accept: 'application/json' },
 	})
 	if (!resp.ok) {
-		let message = `HTTP error: ${resp.status}`
+		let message = `Ошибка HTTP: ${resp.status}`
 		try {
 			const body = (await resp.json()) as ApiResponse<unknown>
 			if (body.error) message = body.error

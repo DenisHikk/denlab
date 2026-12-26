@@ -114,9 +114,9 @@ func RateLimit(limit rate.Limit, burst int) func(http.Handler) http.Handler {
 			if !limiter.allow(clientIP(r), time.Now()) {
 				w.Header().Set("Retry-After", "60")
 				if strings.HasPrefix(r.URL.Path, "/api/") {
-					ErrorJSON(w, http.StatusTooManyRequests, "too many requests")
+					ErrorJSON(w, http.StatusTooManyRequests, "Слишком много запросов, попробуйте позже")
 				} else {
-					http.Error(w, "Too many requests", http.StatusTooManyRequests)
+					http.Error(w, "Слишком много запросов, попробуйте позже", http.StatusTooManyRequests)
 				}
 				return
 			}

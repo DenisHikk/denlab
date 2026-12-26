@@ -10,8 +10,8 @@ func testStore(t *testing.T) *Store {
 	dataFS := fstest.MapFS{
 		"projects.json": {Data: []byte(`{
 			"projects": [
-				{"name":"p1","description":"d1","url":"https://github.com/a/p1","source":"github","language":"Go","tags":["Go","Vue"],"stars":10,"status":"active","featured":true,"updated_at":"2026-01-01","cover":["#111111","#222222"]},
-				{"name":"p2","description":"d2","url":"https://forgejo.example/a/p2","source":"forgejo","language":"Go","stars":0,"status":"wip","featured":false,"updated_at":"2025-01-01"}
+				{"name":"p1","description":"d1","url":"https://github.com/a/p1","language":"Go","tags":["Go","Vue"],"stars":10,"status":"active","featured":true,"updated_at":"2026-01-01","cover":["#111111","#222222"]},
+				{"name":"p2","description":"d2","url":"https://github.com/a/p2","language":"Go","stars":0,"status":"wip","featured":false,"updated_at":"2025-01-01"}
 			]
 		}`)},
 	}

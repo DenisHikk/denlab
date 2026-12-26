@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { ArrowRight, ArrowUpRight, GitFork, Github, Send } from 'lucide-vue-next'
+import { ArrowRight, ArrowUpRight, Github } from 'lucide-vue-next'
 import ProjectCard from '@/components/ProjectCard.vue'
 import PostCard from '@/components/PostCard.vue'
 import { getPosts, getProjects, type PostSummary, type Project } from '@/service/api'
@@ -17,12 +17,6 @@ const featuredProjects = computed(() => {
 
 const latestPosts = computed(() => posts.value.slice(0, 3))
 
-const socialLinks = [
-	{ label: 'GitHub', href: 'https://github.com/DenisHikk', icon: Github },
-	{ label: 'Forgejo', href: 'https://git.denlab.dev', icon: GitFork },
-	{ label: 'Telegram', href: 'https://t.me/denlab', icon: Send },
-]
-
 async function load() {
 	loading.value = true
 	error.value = ''
@@ -31,7 +25,7 @@ async function load() {
 		projects.value = projectList
 		posts.value = postList
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Failed to load content'
+		error.value = err instanceof Error ? err.message : 'Не удалось загрузить контент'
 	} finally {
 		loading.value = false
 	}
@@ -45,32 +39,30 @@ onMounted(load)
 		<div class="container">
 			<section class="hero" aria-labelledby="hero-title">
 				<h1 id="hero-title" class="hero-title">
-					Hi, I'm Denis <span aria-hidden="true">👋</span>
+					Привет, я Денис <span aria-hidden="true">👋</span>
 				</h1>
 				<p class="hero-subtitle">
-					Go developer &amp; self-hosted enthusiast.<br />
-					I build tools that solve real problems.
+					Go-разработчик и энтузиаст self-hosted.<br />
+					Создаю инструменты, которые решают реальные задачи.
 				</p>
 
 				<div class="hero-actions">
 					<RouterLink to="/projects" class="btn btn-primary">
-						View projects
+						Смотреть проекты
 						<ArrowRight :size="16" :stroke-width="1.75" aria-hidden="true" />
 					</RouterLink>
-					<RouterLink to="/blog" class="btn btn-secondary">Read the blog</RouterLink>
+					<RouterLink to="/blog" class="btn btn-secondary">Читать блог</RouterLink>
 				</div>
 
 				<div class="hero-socials">
 					<a
-						v-for="link in socialLinks"
-						:key="link.label"
-						:href="link.href"
+						href="https://github.com/DenisHikk"
 						class="hero-social"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<component :is="link.icon" :size="18" :stroke-width="1.75" aria-hidden="true" />
-						{{ link.label }}
+						<Github :size="18" :stroke-width="1.75" aria-hidden="true" />
+						GitHub
 						<ArrowUpRight :size="14" :stroke-width="1.75" aria-hidden="true" />
 					</a>
 				</div>
@@ -78,19 +70,19 @@ onMounted(load)
 
 			<p v-if="error" class="error-box">
 				{{ error }}
-				<button type="button" class="btn btn-secondary" @click="load">Retry</button>
+				<button type="button" class="btn btn-secondary" @click="load">Повторить</button>
 			</p>
 
 			<section class="home-section" aria-labelledby="featured-title">
 				<div class="section-header">
-					<h2 id="featured-title" class="section-title">Featured projects</h2>
+					<h2 id="featured-title" class="section-title">Избранные проекты</h2>
 					<RouterLink to="/projects" class="section-link">
-						All projects
+						Все проекты
 						<ArrowRight :size="16" :stroke-width="1.75" aria-hidden="true" />
 					</RouterLink>
 				</div>
 
-				<div v-if="loading" class="projects-grid">
+				<div v-if="loading" class="projects-grid" aria-label="Загрузка проектов">
 					<div v-for="n in 3" :key="n" class="project-skeleton skeleton">
 						<div class="skeleton-cover"></div>
 						<div class="skeleton-body">
@@ -107,14 +99,14 @@ onMounted(load)
 
 			<section class="home-section home-posts-section" aria-labelledby="latest-title">
 				<div class="section-header">
-					<h2 id="latest-title" class="section-title">Latest posts</h2>
+					<h2 id="latest-title" class="section-title">Последние статьи</h2>
 					<RouterLink to="/blog" class="section-link">
-						All posts
+						Все статьи
 						<ArrowRight :size="16" :stroke-width="1.75" aria-hidden="true" />
 					</RouterLink>
 				</div>
 
-				<div v-if="loading" class="posts-skeleton">
+				<div v-if="loading" class="posts-skeleton" aria-label="Загрузка статей">
 					<div v-for="n in 3" :key="n" class="skeleton-line" style="width: 100%; height: 18px"></div>
 					<div class="skeleton-line" style="width: 70%; height: 28px"></div>
 					<div class="skeleton-line" style="width: 95%"></div>

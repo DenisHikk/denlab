@@ -21,7 +21,7 @@ const coverStyle = computed(() => {
 		:href="project.url"
 		target="_blank"
 		rel="noopener noreferrer"
-		:aria-label="`${project.name} — open repository`"
+		:aria-label="`${project.name} — открыть репозиторий`"
 	>
 		<div class="project-cover" :style="coverStyle" aria-hidden="true"></div>
 		<div class="project-body">
@@ -30,7 +30,7 @@ const coverStyle = computed(() => {
 				<ExternalLink class="project-external" :size="16" :stroke-width="1.75" aria-hidden="true" />
 			</div>
 
-			<p class="project-description">{{ project.description }}</p>
+			<p class="project-description">{{ project.description || 'Без описания' }}</p>
 
 			<div class="project-tags">
 				<span v-for="tag in project.tags" :key="tag" class="tag-badge">
