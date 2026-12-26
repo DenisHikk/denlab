@@ -1,11 +1,7 @@
 import { darkTheme } from 'naive-ui'
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
-import {
-	applyThemeToDocument,
-	darkThemeOverrides,
-	themeOverrides,
-} from '@/config/theme-overrides'
+import { computed, ref, watchEffect } from 'vue'
+import { darkThemeOverrides, themeOverrides } from '@/config/theme-overrides'
 
 function getInitialDark(): boolean {
 	const stored = localStorage.getItem('theme')
@@ -19,12 +15,13 @@ export const useThemeStore = defineStore('theme', () => {
 	const currentTheme = computed(() => (isDarkTheme.value ? darkTheme : null))
 	const currentOverrides = computed(() => (isDarkTheme.value ? darkThemeOverrides : themeOverrides))
 
-	applyThemeToDocument(isDarkTheme.value)
+	watchEffect(() => {
+		document.documentElement.style.colorScheme = isDarkTheme.value ? 'dark' : 'light'
+	})
 
 	const setTheme = (dark: boolean) => {
 		isDarkTheme.value = dark
 		localStorage.setItem('theme', dark ? 'dark' : 'light')
-		applyThemeToDocument(dark)
 	}
 
 	const toggleTheme = () => setTheme(!isDarkTheme.value)
