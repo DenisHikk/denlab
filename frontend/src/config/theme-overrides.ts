@@ -1,202 +1,81 @@
 import type { GlobalThemeOverrides } from 'naive-ui'
 
-export type ThemeTokens = {
-	'--bg-base': string
-	'--bg-surface': string
-	'--bg-elevated': string
-	'--bg-hover': string
-	'--bg-active': string
-	'--bg-code': string
-	'--border': string
-	'--border-subtle': string
-	'--border-strong': string
-	'--text-primary': string
-	'--text-secondary': string
-	'--text-tertiary': string
-	'--text-inverse': string
-	'--text-link': string
-	'--accent': string
-	'--accent-hover': string
-	'--accent-soft': string
-	'--accent-contrast': string
-	'--status-active-bg': string
-	'--status-active-text': string
-	'--status-archived-bg': string
-	'--status-archived-text': string
-	'--status-wip-bg': string
-	'--status-wip-text': string
-	'--shadow-sm': string
-	'--shadow-md': string
-	'--shadow-lg': string
-	'--code-text': string
-	'--code-keyword': string
-	'--code-string': string
-	'--code-comment': string
-	'--code-number': string
-	'--code-function': string
-	'--code-type': string
-	'--code-attr': string
-	'--code-builtin': string
-	'--code-variable': string
-	'--code-tag': string
-	'--code-meta': string
-	'--code-addition-bg': string
-	'--code-deletion-bg': string
-	'--lang-go': string
-	'--lang-typescript': string
-	'--lang-vue': string
-	'--lang-python': string
-	'--lang-rust': string
-	'--lang-shell': string
-	'--lang-docker': string
-	'--lang-other': string
+declare module 'naive-ui' {
+	interface CustomThemeCommonVars {
+		borderStrongColor: string
+		textLinkColor: string
+		textInverseColor: string
+		accentSoftColor: string
+		accentContrastColor: string
+		statusActiveBg: string
+		statusActiveText: string
+		statusArchivedBg: string
+		statusArchivedText: string
+		statusWipBg: string
+		statusWipText: string
+		codeText: string
+		codeKeyword: string
+		codeString: string
+		codeComment: string
+		codeNumber: string
+		codeFunction: string
+		codeType: string
+		codeAttr: string
+		codeBuiltin: string
+		codeVariable: string
+		codeTag: string
+		codeMeta: string
+		codeAdditionBg: string
+		codeDeletionBg: string
+		langGo: string
+		langTypeScript: string
+		langVue: string
+		langPython: string
+		langRust: string
+		langShell: string
+		langDocker: string
+		langOther: string
+	}
 }
 
-const languageColors: Pick<
-	ThemeTokens,
-	| '--lang-go'
-	| '--lang-typescript'
-	| '--lang-vue'
-	| '--lang-python'
-	| '--lang-rust'
-	| '--lang-shell'
-	| '--lang-docker'
-	| '--lang-other'
-> = {
-	'--lang-go': '#00ADD8',
-	'--lang-typescript': '#3178C6',
-	'--lang-vue': '#3178C6',
-	'--lang-python': '#3776AB',
-	'--lang-rust': '#DEA584',
-	'--lang-shell': '#89E051',
-	'--lang-docker': '#2496ED',
-	'--lang-other': '#94A3B8',
+const languageColors = {
+	langGo: '#00ADD8',
+	langTypeScript: '#3178C6',
+	langVue: '#3178C6',
+	langPython: '#3776AB',
+	langRust: '#DEA584',
+	langShell: '#89E051',
+	langDocker: '#2496ED',
+	langOther: '#94A3B8',
 }
 
-export const lightTokens: ThemeTokens = {
-	'--bg-base': '#FFFFFF',
-	'--bg-surface': '#F8FAFC',
-	'--bg-elevated': '#FFFFFF',
-	'--bg-hover': '#F1F5F9',
-	'--bg-active': '#E0E7FF',
-	'--bg-code': '#F8FAFC',
-	'--border': '#E2E8F0',
-	'--border-subtle': '#F1F5F9',
-	'--border-strong': '#CBD5E1',
-	'--text-primary': '#0F172A',
-	'--text-secondary': '#475569',
-	'--text-tertiary': '#94A3B8',
-	'--text-inverse': '#FFFFFF',
-	'--text-link': '#4F46E5',
-	'--accent': '#4F46E5',
-	'--accent-hover': '#4338CA',
-	'--accent-soft': '#EEF2FF',
-	'--accent-contrast': '#FFFFFF',
-	'--status-active-bg': '#DCFCE7',
-	'--status-active-text': '#166534',
-	'--status-archived-bg': '#F1F5F9',
-	'--status-archived-text': '#475569',
-	'--status-wip-bg': '#FEF3C7',
-	'--status-wip-text': '#92400E',
-	'--shadow-sm': '0 1px 2px rgba(15,23,42,0.04)',
-	'--shadow-md': '0 4px 12px rgba(15,23,42,0.08)',
-	'--shadow-lg': '0 12px 32px rgba(15,23,42,0.12)',
-	'--code-text': '#24292F',
-	'--code-keyword': '#CF222E',
-	'--code-string': '#0A3069',
-	'--code-comment': '#6E7781',
-	'--code-number': '#0550AE',
-	'--code-function': '#8250DF',
-	'--code-type': '#953800',
-	'--code-attr': '#0550AE',
-	'--code-builtin': '#0550AE',
-	'--code-variable': '#953800',
-	'--code-tag': '#116329',
-	'--code-meta': '#57606A',
-	'--code-addition-bg': '#DAFBE1',
-	'--code-deletion-bg': '#FFEBE9',
-	...languageColors,
+const baseCommon = {
+	fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	fontFamilyMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+	fontSize: '14px',
+	fontSizeMini: '12px',
+	fontSizeTiny: '12px',
+	fontSizeSmall: '13px',
+	fontSizeMedium: '14px',
+	fontSizeLarge: '16px',
+	fontSizeHuge: '20px',
+	lineHeight: '1.6',
+	fontWeight: '400',
+	fontWeightStrong: '600',
+	borderRadius: '6px',
+	borderRadiusSmall: '4px',
+	heightTiny: '28px',
+	heightSmall: '32px',
+	heightMedium: '36px',
+	heightLarge: '40px',
 }
 
-export const darkTokens: ThemeTokens = {
-	'--bg-base': '#0F172A',
-	'--bg-surface': '#1E293B',
-	'--bg-elevated': '#273549',
-	'--bg-hover': '#334155',
-	'--bg-active': '#3730A3',
-	'--bg-code': '#0B1220',
-	'--border': '#334155',
-	'--border-subtle': '#1E293B',
-	'--border-strong': '#475569',
-	'--text-primary': '#F1F5F9',
-	'--text-secondary': '#94A3B8',
-	'--text-tertiary': '#64748B',
-	'--text-inverse': '#0F172A',
-	'--text-link': '#818CF8',
-	'--accent': '#4F46E5',
-	'--accent-hover': '#4338CA',
-	'--accent-soft': '#1E1B4B',
-	'--accent-contrast': '#FFFFFF',
-	'--status-active-bg': '#14532D',
-	'--status-active-text': '#86EFAC',
-	'--status-archived-bg': '#1E293B',
-	'--status-archived-text': '#94A3B8',
-	'--status-wip-bg': '#713F12',
-	'--status-wip-text': '#FDE68A',
-	'--shadow-sm': '0 1px 2px rgba(0,0,0,0.3)',
-	'--shadow-md': '0 4px 12px rgba(0,0,0,0.4)',
-	'--shadow-lg': '0 12px 32px rgba(0,0,0,0.5)',
-	'--code-text': '#E6EDF3',
-	'--code-keyword': '#FF7B72',
-	'--code-string': '#A5D6FF',
-	'--code-comment': '#8B949E',
-	'--code-number': '#79C0FF',
-	'--code-function': '#D2A8FF',
-	'--code-type': '#FFA657',
-	'--code-attr': '#79C0FF',
-	'--code-builtin': '#79C0FF',
-	'--code-variable': '#FFA657',
-	'--code-tag': '#7EE787',
-	'--code-meta': '#8B949E',
-	'--code-addition-bg': '#033A16',
-	'--code-deletion-bg': '#67060C',
-	...languageColors,
-}
-
-export const themeOverrides: GlobalThemeOverrides = {
-	common: {
-		primaryColor: '#4F46E5',
-		primaryColorHover: '#4338CA',
-		primaryColorPressed: '#3730A3',
-		primaryColorSuppl: '#4F46E5',
-		bodyColor: '#FFFFFF',
-		cardColor: '#F8FAFC',
-		textColorBase: '#0F172A',
-		textColor2: '#475569',
-		textColor3: '#94A3B8',
-		borderColor: '#E2E8F0',
-		dividerColor: '#F1F5F9',
-		hoverColor: '#F1F5F9',
-		fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-		fontFamilyMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-		fontSize: '14px',
-		fontSizeMini: '12px',
-		fontSizeTiny: '12px',
-		fontSizeSmall: '13px',
-		fontSizeMedium: '14px',
-		fontSizeLarge: '16px',
-		fontSizeHuge: '20px',
-		borderRadius: '6px',
-		borderRadiusSmall: '4px',
-		heightTiny: '28px',
-		heightSmall: '32px',
-		heightMedium: '36px',
-		heightLarge: '40px',
-	},
+const lightComponentOverrides: GlobalThemeOverrides = {
 	Card: {
 		borderColor: '#E2E8F0',
 		borderRadius: '8px',
 		paddingMedium: '24px',
+		color: '#F8FAFC',
 	},
 	Button: {
 		borderRadiusMedium: '6px',
@@ -228,40 +107,12 @@ export const themeOverrides: GlobalThemeOverrides = {
 	},
 }
 
-export const darkThemeOverrides: GlobalThemeOverrides = {
-	common: {
-		primaryColor: '#4F46E5',
-		primaryColorHover: '#4338CA',
-		primaryColorPressed: '#3730A3',
-		primaryColorSuppl: '#4F46E5',
-		bodyColor: '#0F172A',
-		cardColor: '#1E293B',
-		textColorBase: '#F1F5F9',
-		textColor2: '#94A3B8',
-		textColor3: '#64748B',
-		borderColor: '#334155',
-		dividerColor: '#1E293B',
-		hoverColor: '#334155',
-		fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-		fontFamilyMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-		fontSize: '14px',
-		fontSizeMini: '12px',
-		fontSizeTiny: '12px',
-		fontSizeSmall: '13px',
-		fontSizeMedium: '14px',
-		fontSizeLarge: '16px',
-		fontSizeHuge: '20px',
-		borderRadius: '6px',
-		borderRadiusSmall: '4px',
-		heightTiny: '28px',
-		heightSmall: '32px',
-		heightMedium: '36px',
-		heightLarge: '40px',
-	},
+const darkComponentOverrides: GlobalThemeOverrides = {
 	Card: {
 		borderColor: '#334155',
 		borderRadius: '8px',
 		paddingMedium: '24px',
+		color: '#1E293B',
 	},
 	Button: {
 		borderRadiusMedium: '6px',
@@ -293,16 +144,168 @@ export const darkThemeOverrides: GlobalThemeOverrides = {
 	},
 }
 
-export function getThemeTokens(isDark: boolean): ThemeTokens {
-	return isDark ? darkTokens : lightTokens
+export const themeOverrides: GlobalThemeOverrides = {
+	...lightComponentOverrides,
+	common: {
+		...baseCommon,
+		baseColor: '#FFFFFF',
+		primaryColor: '#4F46E5',
+		primaryColorHover: '#4338CA',
+		primaryColorPressed: '#3730A3',
+		primaryColorSuppl: '#4F46E5',
+		infoColor: '#4F46E5',
+		infoColorHover: '#4338CA',
+		infoColorPressed: '#3730A3',
+		infoColorSuppl: '#4F46E5',
+		successColor: '#16A34A',
+		successColorHover: '#15803D',
+		successColorPressed: '#166534',
+		successColorSuppl: '#16A34A',
+		warningColor: '#D97706',
+		warningColorHover: '#B45309',
+		warningColorPressed: '#92400E',
+		warningColorSuppl: '#D97706',
+		errorColor: '#DC2626',
+		errorColorHover: '#B91C1C',
+		errorColorPressed: '#991B1B',
+		errorColorSuppl: '#DC2626',
+		bodyColor: '#FFFFFF',
+		cardColor: '#F8FAFC',
+		popoverColor: '#FFFFFF',
+		modalColor: '#FFFFFF',
+		tableColor: '#FFFFFF',
+		inputColor: '#FFFFFF',
+		actionColor: '#F8FAFC',
+		tagColor: '#F1F5F9',
+		codeColor: '#F8FAFC',
+		hoverColor: '#F1F5F9',
+		pressedColor: '#E0E7FF',
+		tableColorHover: '#F1F5F9',
+		tableHeaderColor: '#F8FAFC',
+		borderColor: '#E2E8F0',
+		dividerColor: '#F1F5F9',
+		textColorBase: '#0F172A',
+		textColor1: '#0F172A',
+		textColor2: '#475569',
+		textColor3: '#94A3B8',
+		textColorDisabled: '#CBD5E1',
+		placeholderColor: '#94A3B8',
+		placeholderColorDisabled: '#CBD5E1',
+		iconColor: '#64748B',
+		iconColorHover: '#475569',
+		iconColorPressed: '#0F172A',
+		iconColorDisabled: '#CBD5E1',
+		boxShadow1: '0 1px 2px rgba(15,23,42,0.04)',
+		boxShadow2: '0 4px 12px rgba(15,23,42,0.08)',
+		boxShadow3: '0 12px 32px rgba(15,23,42,0.12)',
+		borderStrongColor: '#CBD5E1',
+		textLinkColor: '#4F46E5',
+		textInverseColor: '#FFFFFF',
+		accentSoftColor: '#EEF2FF',
+		accentContrastColor: '#FFFFFF',
+		statusActiveBg: '#DCFCE7',
+		statusActiveText: '#166534',
+		statusArchivedBg: '#F1F5F9',
+		statusArchivedText: '#475569',
+		statusWipBg: '#FEF3C7',
+		statusWipText: '#92400E',
+		codeText: '#24292F',
+		codeKeyword: '#CF222E',
+		codeString: '#0A3069',
+		codeComment: '#6E7781',
+		codeNumber: '#0550AE',
+		codeFunction: '#8250DF',
+		codeType: '#953800',
+		codeAttr: '#0550AE',
+		codeBuiltin: '#0550AE',
+		codeVariable: '#953800',
+		codeTag: '#116329',
+		codeMeta: '#57606A',
+		codeAdditionBg: '#DAFBE1',
+		codeDeletionBg: '#FFEBE9',
+		...languageColors,
+	},
 }
 
-export function applyThemeToDocument(isDark: boolean) {
-	const root = document.documentElement
-	const tokens = getThemeTokens(isDark)
-	for (const [key, value] of Object.entries(tokens)) {
-		root.style.setProperty(key, value)
-	}
-	root.dataset.theme = isDark ? 'dark' : 'light'
-	root.style.colorScheme = isDark ? 'dark' : 'light'
+export const darkThemeOverrides: GlobalThemeOverrides = {
+	...darkComponentOverrides,
+	common: {
+		...baseCommon,
+		baseColor: '#FFFFFF',
+		primaryColor: '#4F46E5',
+		primaryColorHover: '#4338CA',
+		primaryColorPressed: '#3730A3',
+		primaryColorSuppl: '#4F46E5',
+		infoColor: '#818CF8',
+		infoColorHover: '#6366F1',
+		infoColorPressed: '#4F46E5',
+		infoColorSuppl: '#818CF8',
+		successColor: '#86EFAC',
+		successColorHover: '#4ADE80',
+		successColorPressed: '#22C55E',
+		successColorSuppl: '#86EFAC',
+		warningColor: '#FDE68A',
+		warningColorHover: '#FCD34D',
+		warningColorPressed: '#FBBF24',
+		warningColorSuppl: '#FDE68A',
+		errorColor: '#FCA5A5',
+		errorColorHover: '#F87171',
+		errorColorPressed: '#EF4444',
+		errorColorSuppl: '#FCA5A5',
+		bodyColor: '#0F172A',
+		cardColor: '#1E293B',
+		popoverColor: '#273549',
+		modalColor: '#273549',
+		tableColor: '#1E293B',
+		inputColor: '#1E293B',
+		actionColor: '#1E293B',
+		tagColor: '#334155',
+		codeColor: '#0B1220',
+		hoverColor: '#334155',
+		pressedColor: '#3730A3',
+		tableColorHover: '#334155',
+		tableHeaderColor: '#1E293B',
+		borderColor: '#334155',
+		dividerColor: '#1E293B',
+		textColorBase: '#F1F5F9',
+		textColor1: '#F1F5F9',
+		textColor2: '#94A3B8',
+		textColor3: '#64748B',
+		textColorDisabled: '#475569',
+		placeholderColor: '#64748B',
+		placeholderColorDisabled: '#475569',
+		iconColor: '#94A3B8',
+		iconColorHover: '#F1F5F9',
+		iconColorPressed: '#E2E8F0',
+		iconColorDisabled: '#475569',
+		boxShadow1: '0 1px 2px rgba(0,0,0,0.3)',
+		boxShadow2: '0 4px 12px rgba(0,0,0,0.4)',
+		boxShadow3: '0 12px 32px rgba(0,0,0,0.5)',
+		borderStrongColor: '#475569',
+		textLinkColor: '#818CF8',
+		textInverseColor: '#0F172A',
+		accentSoftColor: '#1E1B4B',
+		accentContrastColor: '#FFFFFF',
+		statusActiveBg: '#14532D',
+		statusActiveText: '#86EFAC',
+		statusArchivedBg: '#1E293B',
+		statusArchivedText: '#94A3B8',
+		statusWipBg: '#713F12',
+		statusWipText: '#FDE68A',
+		codeText: '#E6EDF3',
+		codeKeyword: '#FF7B72',
+		codeString: '#A5D6FF',
+		codeComment: '#8B949E',
+		codeNumber: '#79C0FF',
+		codeFunction: '#D2A8FF',
+		codeType: '#FFA657',
+		codeAttr: '#79C0FF',
+		codeBuiltin: '#79C0FF',
+		codeVariable: '#FFA657',
+		codeTag: '#7EE787',
+		codeMeta: '#8B949E',
+		codeAdditionBg: '#033A16',
+		codeDeletionBg: '#67060C',
+		...languageColors,
+	},
 }
